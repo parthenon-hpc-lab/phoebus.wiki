@@ -69,7 +69,16 @@ Phoebus is inherently MPI-capable. If you built the code with MPI (the default) 
 
 # Cuda
 
-You can enable cuda offloading with `-DPHOEBUS_ENABLE_CUDA=ON`
+You can enable cuda offloading with `-DPHOEBUS_ENABLE_CUDA=ON`\
+
+# Changing compilers
+
+On an HPC system, it should be enough to change the modules loaded. But if it isn't, use 
+```bash
+-DCMAKE_CXX_COMPILER=<path/to/compiler>
+```
+
+You can also tell kokkos to optimize for a particular architecture with `-DKokkos_ENABLE_<architecture_name>=ON`.
 
 # Changing runtime parameters
 
