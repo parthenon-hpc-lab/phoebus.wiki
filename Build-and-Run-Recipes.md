@@ -139,3 +139,18 @@ module load gcc/9.4.0 openmpi/3.1.6-gcc_9.4.0 cuda/11.4.2 cmake/3.22.2
 cmake -DPHOEBUS_ENABLE_CUDA=ON -DPARTHENON_ENABLE_HOST_COMM_BUFFERS=ON -DCMAKE_PREFIX_PATH=${HOME}/local/x86-volta -DPARTHENON_DISABLE_HDF5_COMPRESSION=ON ..
 make -j
 ```
+
+## Darwin volta-x86 with nvhpc
+
+- `nvhpc` ships with its own cuda-aware MPI, so don't load MPI separately.
+
+```bash
+module load gcc/11.2.0 nvhcp/23.1 cmake/3.22
+```
+
+- Build HDF5 as described above
+
+```bash
+cmake -DPHOEBUS_ENABLE_CUDA=ON -DCMAKE_PREFIX_PATH=${HOME}/local/x86-volta -DPARTHENON_DISABLE_HDF5_COMPRESSION=ON ..
+make -j
+```
